@@ -1,0 +1,56 @@
+body {
+    background-color: #f509092d;
+}
+
+
+.circle-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: #47ea06;
+    padding: 20px;
+    border-radius: 10px;
+    min-height: 150px;
+}
+
+
+/* Circle animation on add */
+.circle {
+    width: 60px;
+    height: 60px;
+    background-color: yellow;
+    border-radius: 50%;
+    cursor: pointer;
+
+    transform: scale(0);
+    opacity: 0;
+
+    animation: popIn 0.4s ease forwards;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Selected animation */
+.circle.selected {
+    box-shadow: 0 0 12px 4px red;
+    transform: scale(1.15);
+}
+
+/* Remove animation */
+.circle.removing {
+    animation: popOut 0.3s ease forwards;
+}
+
+/* Keyframes */
+@keyframes popIn {
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes popOut {
+    to {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
